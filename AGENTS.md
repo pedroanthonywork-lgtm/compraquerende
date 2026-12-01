@@ -1,7 +1,8 @@
 # Site Compra Que Rende — guia para editar (Codex / IA)
 
 Site: https://compraquerende.com.br
-Este repositório **é** o site no ar. Tudo que entra na branch `main` é publicado sozinho pelo GitHub Pages em cerca de 1 minuto. Não existe servidor, banco de dados nem painel: são arquivos estáticos (HTML, CSS, JS e dois JSON).
+Esta pasta é uma cópia completa do site no ar. Não existe servidor, banco de dados nem painel: são arquivos estáticos (HTML, CSS, JS e dois JSON).
+Fluxo: o Júnior edita esta pasta com o Codex → compacta a pasta em .zip → manda para o Pedro → o Pedro publica.
 
 ## Onde fica cada coisa
 
@@ -63,8 +64,9 @@ python -m http.server 8000
 e abra http://localhost:8000. Confira a home, a página Produtos e um curso, no computador e no celular (largura 375 px).
 Depois de editar um JSON, valide: `python -c "import json;json.load(open('api/produtos.json',encoding='utf-8'));json.load(open('api/conteudo.json',encoding='utf-8'));print('ok')"`.
 
-## Como publicar
-Commit na `main` (ou abra um Pull Request e faça o merge). Em cerca de 1 minuto o site atualiza. Se o navegador mostrar a versão antiga, recarregue com Ctrl+F5.
+## Como entregar
+Quando terminar e testar: compacte a pasta inteira em `.zip` e mande para o Pedro, com uma frase dizendo o que mudou. Ele publica e o site atualiza em cerca de 1 minuto.
+Antes de começar uma nova rodada de alterações, peça ao Pedro o .zip mais recente (para não editar uma versão velha).
 
 ## O que NÃO é deste repositório
 - As aulas dos cursos próprios ficam na **área de membros da Cakto** (conta compraquerendeadm), não aqui.
