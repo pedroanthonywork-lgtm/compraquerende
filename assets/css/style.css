@@ -544,16 +544,17 @@ p{ margin:0 0 1em; color:var(--text-2); }
   font-size:1.9rem; color:rgba(255,255,255,.95);
   text-align:center; padding:0 18px; line-height:1.1; letter-spacing:-.03em;
 }
-.card__badge{
-  position:absolute; top:12px; left:12px;
+/* .card__media .card__badge: precisa vencer ".card__media span" (título sem capa), senão a tarja fica gigante */
+.card__media .card__badge{
+  position:absolute; top:12px; left:12px; line-height:1.2;
   padding:5px 12px; border-radius:var(--r-pill);
   background:rgba(5,8,6,.8); backdrop-filter:blur(8px);
   border:1px solid var(--border-2);
   font-size:.68rem; font-weight:800;
   letter-spacing:.07em; text-transform:uppercase;
 }
-.card__badge--hot{ background:var(--gold); border-color:transparent; color:#1A1200; }
-.card__badge--new{ background:var(--green); border-color:transparent; color:#03210D; }
+.card__media .card__badge--hot{ background:var(--gold); border-color:transparent; color:#1A1200; }
+.card__media .card__badge--new{ background:var(--green); border-color:transparent; color:#03210D; }
 
 /* Tipo do produto (Curso / E-book / Guia) — canto direito da capa */
 .card__tipo{
