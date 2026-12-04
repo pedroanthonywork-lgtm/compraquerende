@@ -74,10 +74,7 @@ const SCHEMA = [
       padrao:'Não prometemos milhões. Oferecemos conhecimento, oportunidades e caminhos reais para você buscar uma renda extra.',
       onde:'Caixa destacada com a barra dourada' },
 
-    { k:'hero.btn1Texto', label:'Botão principal — texto', tipo:'texto', padrao:'Ver todos os produtos →' },
-    { k:'hero.btn1Link',  label:'Botão principal — link',  tipo:'texto', padrao:'produtos.html' },
-    { k:'hero.btn2Texto', label:'Botão secundário — texto', tipo:'texto', padrao:'Como funciona' },
-    { k:'hero.btn2Link',  label:'Botão secundário — link',  tipo:'texto', padrao:'#como-funciona' },
+    { k:'hero.btn1Texto', label:'Botão de telemedicina — texto', tipo:'texto', padrao:'🩺 Telemedicina e Televeterinária' },
 
     { k:'hero.badge1',    label:'Selo flutuante de cima',   tipo:'texto', padrao:'Acesso liberado após o pagamento' },
     { k:'hero.badge2',    label:'Selo flutuante de baixo',  tipo:'texto', padrao:'🛡️ 7 dias de garantia' },
@@ -555,7 +552,7 @@ const Site = {
 
      Uso no HTML:
        <h1 data-cms="hero.titulo">Texto padrão</h1>
-       <a  data-cms="hero.btn1Texto" data-cms-href="hero.btn1Link">...</a>
+       <button data-cms="hero.btn1Texto">...</button>
        <section data-cms-sec="como.ativo">...</section>
      ========================================================= */
   aplicar(raiz){
