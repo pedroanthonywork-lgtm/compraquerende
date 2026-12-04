@@ -558,6 +558,12 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeader();
   initLogo();
   initScrollProgress();
+  const btnTelemedicina = document.querySelector('[data-cms="hero.btn1Texto"]');
+  if (btnTelemedicina){
+    btnTelemedicina.addEventListener('click', () => {
+      window.open('https://connectcuidamais.com.br/cuidamaisparceria_246/index.html', '_blank', 'noopener');
+    });
+  }
   initFaq();
   initRipple();
   initTypewriter();
