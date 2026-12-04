@@ -50,6 +50,7 @@ async function pedir(caminho, opcoes = {}){
     const r = await fetch(BASE + caminho, {
       credentials: 'same-origin',
       signal: freio.signal,
+      cache: 'no-store',
       headers: opcoes.corpo ? { 'Content-Type': 'application/json' } : undefined,
       method: opcoes.metodo || 'GET',
       body: opcoes.corpo ? JSON.stringify(opcoes.corpo) : undefined
@@ -82,7 +83,7 @@ async function pedir(caminho, opcoes = {}){
    Cache
    --------------------------------------------------------- */
 export const Cache = {
-  KEY: 'cqr_cache',
+  KEY: 'cqr_cache_v2',
 
   /* O cache é por aba (sessionStorage), mas quem edita usa duas: o
      painel numa, o site na outra. Limpar só a do painel deixava a
