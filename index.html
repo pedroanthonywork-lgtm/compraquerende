@@ -161,8 +161,13 @@
     </div>
 
     <div class="hero__visual reveal-zoom" data-delay="200">
-      <!-- Card montado por JS a partir do produto escolhido no painel -->
-      <div id="heroCard"></div>
+      <div class="hero-video-frame">
+        <video class="hero-video" controls playsinline preload="metadata"
+               aria-label="Vídeo institucional do Compra Que Rende">
+          <source src="assets/videos/institucional-compra-que-rende.mp4" type="video/mp4">
+          Seu navegador não consegue reproduzir este vídeo.
+        </video>
+      </div>
 
       <div class="float-badge float-badge--a floaty floaty--slow">
         <span class="live-dot"></span>
@@ -405,36 +410,6 @@ function renderizarHome(){
    padrão definidos em conteudo.js.
    ========================================================= */
 document.getElementById('ano').textContent = new Date().getFullYear();
-
-/* ---------------------------------------------------------
-   CARD DO HERO — mostra o infoproduto escolhido no painel
-   --------------------------------------------------------- */
-(function montarHeroCard(){
-  const escolhido = Site.get('hero.produtoId');
-  const p = DB.porId(escolhido) || DB.destaques()[0] || DB.listar()[0];
-  if (!p) return;
-
-  const temCapa = !!p.capa;
-  const off = p.precoDe ? Math.round((1 - p.preco / p.precoDe) * 100) : 0;
-
-  document.getElementById('heroCard').outerHTML = `
-    <div class="hero-card floaty glow-border is-always">
-      <!-- Sem texto por cima: o preço já aparece embaixo, e repetir
-           ele aqui competia com a capa e com o fundo animado. -->
-      <div class="hero-card__thumb ${temCapa ? 'tem-capa' : ''}"
-           ${temCapa ? `style="background-image:${DB.capaUrl(p, 1280)}"` : ''}></div>
-      <div class="card__cat">${esc(DB.iconeCategoria(p.categoria))} ${esc(DB.nomeCategoria(p.categoria))}</div>
-      <h3 style="margin:0 0 14px">${esc(p.titulo)}</h3>
-      <div class="hero-card__row">
-        <div>
-          ${p.precoDe ? `<div class="price__old">${fmtBRL(p.precoDe)}</div>` : ''}
-          <div class="hero-card__price">${fmtBRL(p.preco)}</div>
-          ${off ? `<div class="green-text" style="font-size:.74rem;font-weight:700">${off}% de desconto</div>` : ''}
-        </div>
-        <a class="btn btn--buy btn--sm" href="produto.html?p=${encodeURIComponent(p.slug || '')}">${esc(Site.get('hero.btnCardTexto'))}</a>
-      </div>
-    </div>`;
-})();
 
 /* ---- Faixa correndo ---- */
 (function(){
