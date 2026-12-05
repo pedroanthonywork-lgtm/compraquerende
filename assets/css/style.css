@@ -302,8 +302,7 @@ p{ margin:0 0 1em; color:var(--text-2); }
 .hero-video{
   display:block;
   width:100%;
-  height:100%;
-  object-fit:contain;
+  height:auto;
   background:#050806;
 }
 .hero-card{
