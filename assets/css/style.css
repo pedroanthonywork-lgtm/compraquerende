@@ -290,7 +290,7 @@ p{ margin:0 0 1em; color:var(--text-2); }
 .stat__num{ font-family:var(--font-head); font-weight:800; font-size:1.8rem; line-height:1; margin-bottom:6px; }
 .stat__label{ font-size:.79rem; color:var(--muted); }
 
-.hero__visual{ position:relative; width:calc(100% + 32px); margin-right:-32px; }
+.hero__visual{ position:relative; }
 .hero-video-frame{
   aspect-ratio:16/9;
   overflow:hidden;
@@ -298,6 +298,9 @@ p{ margin:0 0 1em; color:var(--text-2); }
   border-radius:var(--r-lg);
   background:linear-gradient(160deg, var(--surface-2), var(--surface));
   box-shadow:var(--shadow-lg);
+}
+@media (min-width:1025px){
+  .hero-video-frame{ width:calc(100% + 32px); }
 }
 .hero-video{
   display:block;
