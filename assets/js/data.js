@@ -48,7 +48,8 @@ const CATEGORIAS = [
 const TIPOS = {
   curso: { nome: 'Curso',  icone: '🎬' },
   ebook: { nome: 'E-book', icone: '📘' },
-  guia:  { nome: 'Guia',   icone: '📄' }
+  guia:  { nome: 'Guia',   icone: '📄' },
+  assinatura: { nome: 'Assinatura', icone: '🔄' }
 };
 
 /* Fundo usado quando o produto não tem imagem cadastrada, um
@@ -590,6 +591,7 @@ const DB = {
     if (p.tipo === 'curso'){
       return [p.aulas && `${p.aulas} aulas`, p.horas && `${p.horas}h de vídeo`, p.nivel].filter(Boolean);
     }
+    if (p.tipo === 'assinatura') return ['Renovação mensal'];
     return [p.paginas && `${p.paginas} páginas`, 'PDF para baixar', p.nivel].filter(Boolean);
   },
 

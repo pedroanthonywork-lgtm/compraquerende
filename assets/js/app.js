@@ -488,7 +488,7 @@ function cardProduto(p, i = 0){
           <span class="price__now">${fmtBRL(p.preco)}</span>
           ${off ? `<small class="green-text">${off}% de desconto</small>` : ''}
         </div>
-        <a class="btn btn--buy btn--sm" href="produto.html?p=${encodeURIComponent(p.slug || '')}">Ver</a>
+        <a class="btn btn--buy btn--sm" href="${esc(p.linkDireto || `produto.html?p=${encodeURIComponent(p.slug || '')}`)}"${p.linkDireto ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(p.textoBotao || 'Ver')}</a>
       </div>
     </div>
   </article>`;
