@@ -592,6 +592,7 @@ const DB = {
       return [p.aulas && `${p.aulas} aulas`, p.horas && `${p.horas}h de vídeo`, p.nivel].filter(Boolean);
     }
     if (p.tipo === 'assinatura') return ['Renovação mensal'];
+    if (p.tipo === 'pagamento-unico') return [];
     return [p.paginas && `${p.paginas} páginas`, 'PDF para baixar', p.nivel].filter(Boolean);
   },
 
